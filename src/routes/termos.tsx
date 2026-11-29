@@ -10,7 +10,7 @@ export const Route = createFileRoute("/termos")({
       {
         name: "description",
         content:
-          "Termos de uso do site e do cadastro com teste gratuito de 14 dias da plataforma soupelvi, para fisioterapeutas pélvicas.",
+          "Termos de uso do site e da lista de espera da plataforma soupelvi, para fisioterapeutas pélvicas.",
       },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/termos` }],
@@ -22,10 +22,10 @@ function Termos() {
   return (
     <LegalLayout title="Termos de uso">
       <p>
-        Estes Termos de uso regulam o acesso ao site <strong>www.soupelvi.com.br</strong> e a
-        criação de conta na plataforma soupelvi, com teste gratuito de 14 dias. Ao navegar no site
-        ou enviar o formulário de cadastro, você declara ter lido e concordado com estes Termos e
-        com a <Link to="/privacidade">Política de Privacidade</Link>.
+        Estes Termos de uso regulam o acesso ao site <strong>www.soupelvi.com.br</strong> e a lista
+        de espera da plataforma soupelvi. Ao navegar no site ou enviar o formulário da lista de
+        espera, você declara ter lido e concordado com estes Termos e com a{" "}
+        <Link to="/privacidade">Política de Privacidade</Link>.
       </p>
 
       <h2>1. Quem somos</h2>
@@ -39,30 +39,30 @@ function Termos() {
       <h2>2. O que este site oferece</h2>
       <p>
         O site apresenta a plataforma e permite que profissionais de fisioterapia pélvica informem
-        nome e e-mail para criar uma conta e experimentar a plataforma gratuitamente por 14 dias.
-        Após o envio do formulário, você recebe por e-mail um link para concluir o cadastro.
+        nome e e-mail para entrar na lista de espera da plataforma, que está em reestruturação e
+        ainda não está disponível para contratação. Entrar na lista não cria conta, não inicia
+        período de teste e não gera cobrança.
       </p>
 
-      <h2>3. Cadastro e teste gratuito</h2>
+      <h2>3. Lista de espera</h2>
       <ul>
         <li>Você deve ser maior de 18 anos e informar dados verdadeiros e que sejam seus.</li>
         <li>
-          O teste gratuito dura 14 dias e não exige contratação. Ao final do período, você decide se
-          deseja contratar a plataforma, o que é feito dentro dela.
+          Usaremos seu e-mail para avisar quando a plataforma estiver disponível. Não há garantia de
+          data de abertura nem de vaga.
         </li>
         <li>
-          A contratação e o uso continuado da plataforma estão sujeitos às condições apresentadas no
-          momento da contratação, que poderão exigir a aceitação de termos específicos.
+          O acesso, a contratação e o uso da plataforma estarão sujeitos às condições apresentadas
+          quando ela for aberta, que poderão exigir a aceitação de termos específicos.
         </li>
         <li>
-          Você pode pedir a exclusão da sua conta e dos seus dados a qualquer momento, pelo nosso
-          contato.
+          Você pode pedir a remoção dos seus dados da lista a qualquer momento, pelo nosso contato.
         </li>
       </ul>
 
       <h2>4. Comunicações</h2>
       <p>
-        Ao se cadastrar, você concorda em receber e-mails sobre sua conta, o período de teste e
+        Ao entrar na lista de espera, você concorda em receber e-mails sobre a disponibilidade e as
         novidades da plataforma. Não enviamos spam e os e-mails promocionais trazem opção de
         descadastro.
       </p>

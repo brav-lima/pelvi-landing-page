@@ -2,14 +2,17 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
+import { SIGNUPS_PAUSED } from "@/lib/signups";
 
 // Domínio público da landing. Ajuste aqui se o domínio final for outro.
 const SITE_URL = "https://www.soupelvi.com.br";
 const TITLE = "soupelvi — feito pra quem vive a fisioterapia pélvica";
-const DESCRIPTION =
-  "Feito pra quem vive a fisioterapia pélvica: chega de caderno e planilha. Agenda, prontuário com anamneses de pélvica e gestação, evolução e financeiro no mesmo lugar, em um único plano e sem inteligência artificial. Experimente por 14 dias.";
-const OG_DESCRIPTION =
-  "Feito pra quem vive a fisioterapia pélvica. Chega de caderno e planilha: um único plano, tudo liberado, sem IA. Construída junto com quem atende. Experimente por 14 dias.";
+const DESCRIPTION = SIGNUPS_PAUSED
+  ? "Feito pra quem vive a fisioterapia pélvica: chega de caderno e planilha. Agenda, prontuário com anamneses de pélvica e gestação, evolução e financeiro no mesmo lugar, sem inteligência artificial. Em breve disponível: entre na lista de espera."
+  : "Feito pra quem vive a fisioterapia pélvica: chega de caderno e planilha. Agenda, prontuário com anamneses de pélvica e gestação, evolução e financeiro no mesmo lugar, em um único plano e sem inteligência artificial. Experimente por 14 dias.";
+const OG_DESCRIPTION = SIGNUPS_PAUSED
+  ? "Feito pra quem vive a fisioterapia pélvica. Chega de caderno e planilha, sem IA. Construída junto com quem atende. Em breve disponível: entre na lista de espera."
+  : "Feito pra quem vive a fisioterapia pélvica. Chega de caderno e planilha: um único plano, tudo liberado, sem IA. Construída junto com quem atende. Experimente por 14 dias.";
 const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [

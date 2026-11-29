@@ -7,7 +7,6 @@ import {
   ClipboardList,
   Download,
   MessageCircle,
-  PauseCircle,
   ShieldCheck,
   Smartphone,
   Stethoscope,
@@ -38,17 +37,6 @@ import {
 /* AÇÃO PRINCIPAL                                                       */
 /* ------------------------------------------------------------------ */
 export function SignupButton({ className = "" }: { className?: string }) {
-  if (SIGNUPS_PAUSED) {
-    return (
-      <p
-        role="status"
-        className={`flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm text-zinc-900 ${className}`}
-      >
-        <PauseCircle className="h-5 w-5 text-primary shrink-0" aria-hidden />
-        Os cadastros estão pausados neste momento.
-      </p>
-    );
-  }
   return (
     <SpecularButton
       as={Link}
@@ -57,7 +45,8 @@ export function SignupButton({ className = "" }: { className?: string }) {
       {...specularPlum}
       className={`min-h-12 w-full sm:w-auto ${className}`}
     >
-      Experimente por 14 dias <ArrowRight className="h-4 w-4" aria-hidden />
+      {SIGNUPS_PAUSED ? "Entrar na lista de espera" : "Experimente por 14 dias"}{" "}
+      <ArrowRight className="h-4 w-4" aria-hidden />
     </SpecularButton>
   );
 }
@@ -375,6 +364,20 @@ const faq = [
   },
 ];
 
+// Com os cadastros pausados, as dúvidas sobre teste, preço e pagamento saem do ar.
+const WAITLIST_FAQ = [
+  {
+    q: "Quando a soupelvi estará disponível?",
+    a: "Em breve. Quem entra na lista de espera recebe um aviso por e-mail assim que abrirmos.",
+  },
+  {
+    q: "O que acontece quando eu entro na lista?",
+    a: "Guardamos seu nome e e-mail só para avisar quando abrirmos. Entrar na lista não cria conta nem gera cobrança.",
+  },
+  faq[1],
+  faq[faq.length - 1],
+];
+
 export function Pricing() {
   return (
     <section id="planos" className="sec">
@@ -442,11 +445,13 @@ export function Faq() {
             Perguntas frequentes
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Do cadastro ao cancelamento, o que você precisa saber antes de começar.
+            {SIGNUPS_PAUSED
+              ? "O que você precisa saber enquanto a soupelvi não abre."
+              : "Do cadastro ao cancelamento, o que você precisa saber antes de começar."}
           </p>
         </div>
         <Accordion type="single" collapsible className="lg:col-span-7 lg:col-start-6">
-          {faq.map((f) => (
+          {(SIGNUPS_PAUSED ? WAITLIST_FAQ : faq).map((f) => (
             <AccordionItem key={f.q} value={f.q} className="border-border">
               <AccordionTrigger className="gap-4 py-5 text-lg font-semibold hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
                 {f.q}
@@ -472,10 +477,12 @@ export function Closing() {
     <footer className="sec closing on-dark text-white" style={heroGround}>
       <div className="wrap">
         <h2 className="text-4xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
-          Experimente a soupelvi por 14&nbsp;dias.
+          {SIGNUPS_PAUSED ? "Em breve disponível." : <>Experimente a soupelvi por 14&nbsp;dias.</>}
         </h2>
         <p className="mt-6 max-w-4xl text-lg text-white/80">
-          Crie sua conta com nome e e-mail e contrate só se fizer sentido para você.
+          {SIGNUPS_PAUSED
+            ? "Deixe seu nome e e-mail na lista de espera e avisamos assim que a soupelvi estiver disponível."
+            : "Crie sua conta com nome e e-mail e contrate só se fizer sentido para você."}
         </p>
         <div className="mt-8">
           <SignupButton />
@@ -496,11 +503,13 @@ export function Closing() {
                 ["#financeiro", "Financeiro"],
                 ["#planos", "Planos"],
                 ["#faq", "Perguntas"],
-              ].map(([href, label]) => (
-                <a key={href} href={href} className={legalLink}>
-                  {label}
-                </a>
-              ))}
+              ]
+                .filter(([href]) => !(SIGNUPS_PAUSED && href === "#planos"))
+                .map(([href, label]) => (
+                  <a key={href} href={href} className={legalLink}>
+                    {label}
+                  </a>
+                ))}
               <Link to="/termos" className={legalLink}>
                 Termos de uso
               </Link>

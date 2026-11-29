@@ -6,7 +6,7 @@ import { SIGNUPS_PAUSED } from "@/lib/signups";
 import SpecularButton from "@/components/ui/specular-button";
 import { specularPlum } from "@/lib/specular";
 
-const links = [
+const allLinks = [
   { href: "#produto", label: "Prontuário" },
   { href: "#rotina", label: "Rotina" },
   { href: "#financeiro", label: "Financeiro" },
@@ -14,12 +14,14 @@ const links = [
   { href: "#faq", label: "Dúvidas" },
 ];
 
+const links = SIGNUPS_PAUSED ? allLinks.filter((l) => l.href !== "#planos") : allLinks;
+
 const linkClass =
   "inline-flex min-h-11 items-center text-[0.95rem] text-muted-foreground transition-colors hover:text-foreground";
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const label = SIGNUPS_PAUSED ? "Cadastros pausados" : "Experimente por 14 dias";
+  const label = SIGNUPS_PAUSED ? "Entrar na lista de espera" : "Experimente por 14 dias";
   return (
     <header className="nav fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-md">
       <div className="wrap relative flex h-16 items-center justify-between lg:grid lg:grid-cols-3">

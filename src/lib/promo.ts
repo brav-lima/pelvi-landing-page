@@ -1,6 +1,6 @@
 // Promoção Purple Week (a semana de Black Friday roxa da soupelvi, de 23/11 a 30/11) do plano anual. TEMPORÁRIA: para encerrar, troque para false
 // (a página volta ao preço de lista e o aviso do topo some).
-export const PURPLE_WEEK = true;
+export const PURPLE_WEEK = false;
 
 export const ANNUAL_LIST_PRICE = 1428;
 export const ANNUAL_PROMO_PRICE = 1068;
