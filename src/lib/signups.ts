@@ -1,4 +1,5 @@
 // Interruptor dos cadastros (/cadastro).
-// true = pausadas: o servidor recusa novos cadastros e os CTAs mostram o aviso.
-// Para reabrir, troque para false.
-export const SIGNUPS_PAUSED = false;
+// true = pausados: não há convite nem teste; /cadastro e os CTAs viram lista de espera (só lead),
+// e a landing esconde preços, planos e promessa de teste.
+// Para reabrir o fluxo de convite, troque para false.
+export const SIGNUPS_PAUSED = true;

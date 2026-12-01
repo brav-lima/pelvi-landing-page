@@ -5,10 +5,14 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/pelvi/Logo";
+import { SIGNUPS_PAUSED } from "@/lib/signups";
+import { addAudienceContact } from "@/server/addAudienceContact";
 import { selfInvite } from "@/server/selfInvite";
 
 export const Route = createFileRoute("/cadastro")({
-  head: () => ({ meta: [{ title: "Criar conta — soupelvi" }] }),
+  head: () => ({
+    meta: [{ title: SIGNUPS_PAUSED ? "Lista de espera — soupelvi" : "Criar conta — soupelvi" }],
+  }),
   component: Cadastro,
 });
 
@@ -25,7 +29,8 @@ function Cadastro() {
     if (!captchaToken) return;
     setStatus("loading");
     try {
-      await selfInvite({ data: { name, email, captchaToken } });
+      if (SIGNUPS_PAUSED) await addAudienceContact({ data: { name, email, captchaToken } });
+      else await selfInvite({ data: { name, email, captchaToken } });
       setStatus("done");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não conseguimos enviar o convite agora.");
@@ -44,10 +49,13 @@ function Cadastro() {
         </div>
       </header>
       <main className="mx-auto max-w-md px-6 py-12">
-        <h1 className="text-3xl font-bold tracking-tight">Criar conta</h1>
+        <h1 className="text-3xl font-bold tracking-tight">
+          {SIGNUPS_PAUSED ? "Lista de espera" : "Criar conta"}
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Experimente a soupelvi por 14 dias. Enviamos um link por e-mail para você concluir o
-          cadastro.
+          {SIGNUPS_PAUSED
+            ? "Os cadastros estão fechados no momento. Deixe seu nome e e-mail e avisamos quando abrirmos novas vagas."
+            : "Experimente a soupelvi por 14 dias. Enviamos um link por e-mail para você concluir o cadastro."}
         </p>
 
         {status === "done" ? (
@@ -56,10 +64,17 @@ function Cadastro() {
             className="mt-8 flex items-start gap-3 rounded-2xl bg-white p-5 text-sm shadow-soft"
           >
             <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden />
-            <p>
-              <span className="font-semibold">Confira seu e-mail.</span> Se o endereço puder ser
-              cadastrado, o link chega em instantes (veja também o spam). O link vale por 7 dias.
-            </p>
+            {SIGNUPS_PAUSED ? (
+              <p>
+                <span className="font-semibold">Você está na lista.</span> Avisamos por e-mail
+                quando abrirmos novas vagas.
+              </p>
+            ) : (
+              <p>
+                <span className="font-semibold">Confira seu e-mail.</span> Se o endereço puder ser
+                cadastrado, o link chega em instantes (veja também o spam). O link vale por 7 dias.
+              </p>
+            )}
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-8 space-y-4">
@@ -116,6 +131,8 @@ function Cadastro() {
             >
               {status === "loading" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
+              ) : SIGNUPS_PAUSED ? (
+                "Entrar na lista de espera"
               ) : (
                 "Receber link de cadastro"
               )}

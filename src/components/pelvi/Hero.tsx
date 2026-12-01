@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/pelvi/product-ui";
 import { SignupButton } from "@/components/pelvi/sections";
 import { ANNUAL_LIST_PRICE, PURPLE_WEEK, annualPrice, formatBRL } from "@/lib/promo";
+import { SIGNUPS_PAUSED } from "@/lib/signups";
 import "./hero.css";
 
 /* Hero escuro: título riscado à caneta, fundo vivo e cartões flutuantes sobre o sistema. */
@@ -93,7 +94,7 @@ export function Hero() {
               Agenda, prontuário, evolução e financeiro no mesmo lugar,
             </span>{" "}
             com anamneses pensadas para a pélvica e para a gestação. Para você atender no
-            consultório, na clínica ou no domicílio, em um único plano com tudo liberado.
+            consultório, na clínica ou no domicílio.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <SignupButton />
@@ -103,11 +104,17 @@ export function Hero() {
               variant="outline"
               className="h-12 w-full rounded-xl border-white/30 bg-transparent px-7 text-white hover:bg-white/10 hover:text-white sm:w-auto"
             >
-              <a href="#planos">Ver preços</a>
+              {SIGNUPS_PAUSED ? (
+                <a href="#produto">Conhecer a plataforma</a>
+              ) : (
+                <a href="#planos">Ver preços</a>
+              )}
             </Button>
           </div>
           <p className="mt-4 text-sm text-white/70">
-            14 dias para usar · Sem cartão · Sem inteligência artificial
+            {SIGNUPS_PAUSED
+              ? "Em breve disponível · Sem inteligência artificial"
+              : "14 dias para usar · Sem cartão · Sem inteligência artificial"}
           </p>
           <p className="mt-2 text-sm font-medium text-[hsl(296_60%_85%)]">
             Construída junto com quem atende

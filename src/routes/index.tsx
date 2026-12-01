@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SIGNUPS_PAUSED } from "@/lib/signups";
 import { Header } from "@/components/pelvi/Header";
 import { Hero } from "@/components/pelvi/Hero";
 import {
@@ -24,14 +25,14 @@ function Index() {
       <Header />
       <main id="main">
         <Hero />
-        <Steps />
+        {!SIGNUPS_PAUSED && <Steps />}
         <Prontuario />
         <Rotina />
         <Finance />
         <Security />
         <ComingSoon />
         <Community />
-        <Pricing />
+        {!SIGNUPS_PAUSED && <Pricing />}
         <Faq />
       </main>
       <Closing />
