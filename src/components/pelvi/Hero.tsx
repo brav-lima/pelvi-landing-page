@@ -16,26 +16,26 @@ const cards = [
     title: "Confirmação enviada",
     text: "Mensagem pronta pelo WhatsApp",
     pos: "lg:-left-10 lg:top-[14%]",
-    delay: "2.2s",
+    delay: "1.5s",
   },
   {
     icon: ClipboardCheck,
     title: "Anamnese salva",
     text: "Rascunho automático, sem perder nada",
     pos: "lg:-right-10 lg:-top-[2%]",
-    delay: "2.5s",
+    delay: "1.7s",
   },
   {
     icon: Wallet,
     title: "Consulta recebida",
     text: "Direto da agenda",
     pos: "lg:-right-6 lg:top-[36%]",
-    delay: "2.8s",
+    delay: "1.9s",
   },
 ];
 
 /* Risco à caneta: dois traços irregulares desenhados em sequência sobre a palavra. */
-function Strike({ children, delay = "0.9s" }: { children: string; delay?: string }) {
+function Strike({ children, delay = "0.5s" }: { children: string; delay?: string }) {
   return (
     <span className="hp-strike" style={{ ["--d" as string]: delay }}>
       {children}
@@ -57,7 +57,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="sec on-dark relative !pt-[112px] lg:!pt-[136px] text-white"
+      className="sec on-dark relative !pt-[104px] lg:!pt-[116px] text-white"
       style={{
         paddingBottom: OVERLAP,
         background: `linear-gradient(to bottom, hsl(296 28% 10%) calc(100% - ${OVERLAP}), var(--background) calc(100% - ${OVERLAP}))`,
@@ -81,12 +81,12 @@ export function Hero() {
               <strong className="font-semibold">{formatBRL(annualPrice)}</strong>
             </p>
           )}
-          <h1 className="mx-auto max-w-4xl font-semibold tracking-tight">
+          <h1 className="mx-auto max-w-5xl font-semibold tracking-tight">
             <span className="block text-[2.5rem] leading-[1.08] sm:text-6xl lg:text-[4.25rem]">
-              Chega de <Strike>caderno</Strike> e <Strike delay="1.3s">planilha</Strike>.
+              Chega de <Strike>caderno</Strike> e <Strike delay="0.8s">planilha</Strike>.
             </span>
             <span className="mt-3 block text-xl font-medium leading-snug text-[hsl(296_60%_85%)] sm:text-2xl lg:text-[1.75rem]">
-              Feito pra quem vive a fisioterapia pélvica.
+              A clínica pode mudar. Seus pacientes continuam com você.
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-balance text-lg leading-relaxed text-white/80">
@@ -111,14 +111,19 @@ export function Hero() {
               )}
             </Button>
           </div>
-          <p className="mt-4 text-sm text-white/70">
-            {SIGNUPS_PAUSED
-              ? "Em breve disponível · Sem inteligência artificial"
-              : "14 dias para usar · Sem cartão · Sem inteligência artificial"}
-          </p>
-          <p className="mt-2 text-sm font-medium text-[hsl(296_60%_85%)]">
-            Construída junto com quem atende
-          </p>
+          <ul className="mx-auto mt-5 flex max-w-2xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-base leading-relaxed text-white/90">
+            {(SIGNUPS_PAUSED
+              ? ["Em breve disponível", "Sem inteligência artificial"]
+              : ["14 dias para usar", "Sem cartão", "Sem inteligência artificial"]
+            ).map((t) => (
+              <li key={t} className="whitespace-nowrap">
+                {t}
+              </li>
+            ))}
+            <li className="whitespace-nowrap font-medium text-[hsl(296_60%_85%)]">
+              Construída junto com quem atende
+            </li>
+          </ul>
         </div>
 
         <div

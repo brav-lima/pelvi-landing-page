@@ -1,14 +1,38 @@
+import type { CSSProperties } from "react";
 import { UserPlus, Clock, Wallet } from "lucide-react";
 
 /* Capturas de tela do sistema (clínica de demonstração, dados fictícios). */
-const SCREENS = {
-  dashboard: { src: "/screens/dashboard.jpg", width: 1622, height: 700 },
-  evolucoes: { src: "/screens/evolucoes.jpg", width: 983, height: 468 },
-  agenda: { src: "/screens/agenda.jpg", width: 1500, height: 863 },
-  financeiro: { src: "/screens/financeiro.jpg", width: 1577, height: 592 },
-} as const;
+/*
+ * `crop` (frações da imagem: x, y, w, h) recorta a captura no celular, onde a tela inteira
+ * encolhe a ponto de o texto ficar ilegível. Do `sm` para cima a imagem aparece inteira.
+ */
+type Crop = { x: number; y: number; w: number; h: number };
+type ScreenDef = { src: string; width: number; height: number; crop?: Crop; zoomCrop?: Crop };
 
-export type ScreenName = keyof typeof SCREENS;
+const SCREENS: Record<string, ScreenDef> = {
+  dashboard: { src: "/screens/dashboard.jpg", width: 1622, height: 700 },
+  evolucoes: {
+    src: "/screens/evolucoes.jpg",
+    width: 983,
+    height: 468,
+    crop: { x: 0.02, y: 0, w: 0.55, h: 0.62 },
+  },
+  agenda: {
+    src: "/screens/agenda.jpg",
+    width: 1500,
+    height: 863,
+    crop: { x: 0.333, y: 0.11, w: 0.27, h: 0.72 },
+    zoomCrop: { x: 0.2, y: 0.1, w: 0.54, h: 0.62 },
+  },
+  financeiro: {
+    src: "/screens/financeiro.jpg",
+    width: 1577,
+    height: 592,
+    crop: { x: 0, y: 0, w: 0.5, h: 0.42 },
+  },
+};
+
+export type ScreenName = "dashboard" | "evolucoes" | "agenda" | "financeiro";
 
 /**
  * Tela do sistema dentro de uma moldura.
@@ -18,18 +42,39 @@ export type ScreenName = keyof typeof SCREENS;
 export function Screen({
   name,
   alt,
+  zoom = false,
   tone = "light",
   priority = false,
   className = "",
 }: {
   name: ScreenName;
   alt: string;
+  /** Também recorta no desktop, para uma tela larga caber em coluna estreita sem perder a leitura. */
+  zoom?: boolean;
   tone?: "light" | "dark";
   priority?: boolean;
   className?: string;
 }) {
   const s = SCREENS[name];
   const dark = tone === "dark";
+  const c = s.crop;
+  const z = zoom ? s.zoomCrop : undefined;
+  const cropStyle = c
+    ? ({
+        ...(z
+          ? {
+              "--za": `${(z.w * s.width) / (z.h * s.height)}`,
+              "--zw": `${100 / z.w}%`,
+              "--zx": `${-(z.x / z.w) * 100}%`,
+              "--zy": `${-(z.y / z.h) * 100}%`,
+            }
+          : {}),
+        "--ca": `${(c.w * s.width) / (c.h * s.height)}`,
+        "--cw": `${100 / c.w}%`,
+        "--cx": `${-(c.x / c.w) * 100}%`,
+        "--cy": `${-(c.y / c.h) * 100}%`,
+      } as CSSProperties)
+    : undefined;
   return (
     <div
       className={`overflow-hidden rounded-2xl bg-background ${
@@ -38,17 +83,24 @@ export function Screen({
           : "border border-border shadow-soft"
       } ${className}`}
     >
-      <img
-        src={s.src}
-        srcSet={`${s.src.replace(".jpg", "-800.jpg")} 800w, ${s.src} ${s.width}w`}
-        sizes="(min-width: 1024px) 1200px, 100vw"
-        width={s.width}
-        height={s.height}
-        alt={alt}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        className="block h-auto w-full p-3 sm:p-4"
-      />
+      <div className="p-3 sm:p-4">
+        <div
+          className={c ? `screen-crop${z ? " screen-crop--zoom" : ""}` : undefined}
+          style={cropStyle}
+        >
+          <img
+            src={s.src}
+            srcSet={`${s.src.replace(".jpg", "-800.jpg")} 800w, ${s.src} ${s.width}w`}
+            sizes={`${c ? `(max-width: 639px) ${Math.round(100 / c.w)}vw, ` : ""}${z ? `(min-width: 1024px) ${Math.round(700 / z.w)}px, ` : ""}(min-width: 1024px) 1200px, 100vw`}
+            width={s.width}
+            height={s.height}
+            alt={alt}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
+            className="block h-auto w-full"
+          />
+        </div>
+      </div>
     </div>
   );
 }

@@ -259,3 +259,36 @@
 .animate-fade-up {
   animation: fade-up 0.7s ease-out both;
 }
+
+/* Recorte de capturas do sistema no celular (ver Screen em product-ui.tsx). */
+@media (max-width: 639px) {
+  .screen-crop {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: var(--ca);
+  }
+  .screen-crop > img {
+    position: absolute;
+    max-width: none;
+    width: var(--cw);
+    left: var(--cx);
+    top: var(--cy);
+  }
+}
+
+@media (min-width: 640px) {
+  .screen-crop--zoom {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: var(--za);
+  }
+  .screen-crop--zoom > img {
+    position: absolute;
+    max-width: none;
+    width: var(--zw);
+    left: var(--zx);
+    top: var(--zy);
+  }
+}

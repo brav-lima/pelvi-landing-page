@@ -1,5 +1,5 @@
 import { Logo } from "@/components/pelvi/Logo";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { SIGNUPS_PAUSED } from "@/lib/signups";
@@ -16,14 +16,33 @@ const allLinks = [
 
 const links = SIGNUPS_PAUSED ? allLinks.filter((l) => l.href !== "#planos") : allLinks;
 
-const linkClass =
-  "inline-flex min-h-11 items-center text-[0.95rem] text-muted-foreground transition-colors hover:text-foreground";
+const linkBase = "inline-flex min-h-11 items-center text-[0.95rem] transition-colors";
+const linkLight = `${linkBase} text-muted-foreground hover:text-foreground`;
+const linkOnDark = `${linkBase} text-white/80 hover:text-white`;
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  // Sobre o hero escuro o cabeçalho é transparente; vira barra clara ao rolar ou com o menu aberto.
+  const onDark = !scrolled && !open;
+  const linkClass = onDark ? linkOnDark : linkLight;
   const label = SIGNUPS_PAUSED ? "Entrar na lista de espera" : "Experimente por 14 dias";
+  // No celular o botão do cabeçalho fica visível em toda a rolagem, então o rótulo é curto.
+  const shortLabel = SIGNUPS_PAUSED ? "Lista de espera" : "Testar 14 dias";
   return (
-    <header className="nav fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-md">
+    <header
+      className={`nav fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        onDark
+          ? "on-dark border-transparent bg-transparent"
+          : "border-border/60 bg-background/90 backdrop-blur-md"
+      }`}
+    >
       <div className="wrap relative flex h-16 items-center justify-between lg:grid lg:grid-cols-3">
         <a href="#main" className="skip-link">
           Pular para o conteúdo
@@ -34,7 +53,11 @@ export function Header() {
           aria-label="soupelvi — voltar ao topo"
           className="flex min-h-11 items-center justify-self-start"
         >
-          <Logo variant="horizontal-roxo" priority className="h-7" />
+          <Logo
+            variant={onDark ? "horizontal-branco" : "horizontal-roxo"}
+            priority
+            className="h-7"
+          />
         </a>
         <nav
           aria-label="Seções da página"
@@ -51,16 +74,21 @@ export function Header() {
             {label}
           </SpecularButton>
         </div>
-        <button
-          type="button"
-          className="grid h-11 w-11 justify-self-end place-items-center rounded-lg lg:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
-          aria-controls="menu-mobile"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-1 justify-self-end lg:hidden">
+          <SpecularButton as={Link} to="/cadastro" size="sm" {...specularPlum} className="min-h-11">
+            {shortLabel}
+          </SpecularButton>
+          <button
+            type="button"
+            className={`grid h-11 w-11 place-items-center rounded-lg  ${onDark ? "text-white" : ""}`}
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
       {open && (
         <div
