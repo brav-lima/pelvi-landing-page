@@ -1,18 +1,6 @@
+import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  BrainCog,
-  CalendarDays,
-  Check,
-  ClipboardList,
-  Download,
-  MessageCircle,
-  ShieldCheck,
-  Smartphone,
-  Stethoscope,
-  TrendingUp,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, BrainCog, Check, Smartphone } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -79,64 +67,86 @@ export function Steps() {
 const h2 = "text-3xl font-semibold leading-tight sm:text-4xl lg:text-[2.75rem]";
 const lead = "mt-4 text-pretty text-lg leading-relaxed text-muted-foreground";
 
-type Item = { icon: LucideIcon; title: string; text: string };
+type Row = { title: string; text: string };
 
-function Feature({
+/* Linhas de texto sem ícone nem cartão: o espaço e a linha fina agrupam. */
+function Rows({ items }: { items: Row[] }) {
+  return (
+    <ul className="space-y-6">
+      {items.map(({ title, text }) => (
+        <li key={title} className="border-t border-border pt-5">
+          <h3 className="text-lg font-semibold">{title}</h3>
+          <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">{text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* Texto à esquerda e tela à direita (ou o contrário com `flip`). No celular: título, tela, linhas. */
+function FeatureSplit({
   id,
-  eyebrow,
   title,
   text,
   screen,
   alt,
   items,
+  zoom = false,
+  flip = false,
   muted = false,
 }: {
   id: string;
-  eyebrow: string;
-  title: [string, string];
+  title: ReactNode;
   text: string;
   screen: "evolucoes" | "agenda" | "financeiro";
   alt: string;
-  items?: Item[];
+  items: Row[];
+  zoom?: boolean;
+  flip?: boolean;
   muted?: boolean;
 }) {
+  const textCol = flip ? "lg:col-start-8" : "lg:col-start-1";
+  const screenCol = flip ? "lg:col-start-1" : "lg:col-start-6";
   return (
     <section id={id} className={`sec ${muted ? "bg-muted/60" : ""}`}>
-      <div className="wrap">
-        <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-x-6">
-          <div className="lg:col-span-7">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-primary">
-              {eyebrow}
-            </p>
-            <h2 className={h2}>
-              {title[0]}
-              <span className="block text-primary/60">{title[1]}</span>
-            </h2>
-          </div>
-          <p className="text-pretty text-lg leading-relaxed text-muted-foreground lg:col-span-5">
-            {text}
-          </p>
+      <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-10">
+        <div className={`lg:col-span-5 lg:row-start-1 ${textCol}`}>
+          <h2 className={h2}>{title}</h2>
+          <p className={lead}>{text}</p>
         </div>
-        <div className="mx-auto mt-10 max-w-5xl">
+        <div className={`lg:col-span-7 lg:row-span-2 lg:row-start-1 lg:self-center ${screenCol}`}>
+          <Screen name={screen} alt={alt} zoom={zoom} />
+        </div>
+        <div className={`lg:col-span-5 lg:row-start-2 ${textCol}`}>
+          <Rows items={items} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Centrada e compacta: o recurso que só precisa de uma tela e uma frase. */
+function FeatureCompact({
+  id,
+  title,
+  text,
+  screen,
+  alt,
+}: {
+  id: string;
+  title: string;
+  text: string;
+  screen: "evolucoes" | "agenda" | "financeiro";
+  alt: string;
+}) {
+  return (
+    <section id={id} className="sec !py-16 lg:!py-20">
+      <div className="wrap text-center">
+        <h2 className={`${h2} mx-auto max-w-3xl text-balance`}>{title}</h2>
+        <p className={`${lead} mx-auto max-w-2xl text-balance`}>{text}</p>
+        <div className="mx-auto mt-8 max-w-4xl text-left">
           <Screen name={screen} alt={alt} />
         </div>
-        {items && (
-          <ul
-            className={`mt-8 grid gap-4 md:gap-6 ${
-              items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-            }`}
-          >
-            {items.map(({ icon: Icon, title: t, text: d }) => (
-              <li key={t} className="rounded-2xl border border-border bg-card p-6 shadow-card">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-soft text-primary">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
-                <h3 className="mt-4 text-lg font-semibold">{t}</h3>
-                <p className="mt-1.5 text-base leading-relaxed text-muted-foreground">{d}</p>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
     </section>
   );
@@ -144,24 +154,25 @@ function Feature({
 
 export function Prontuario() {
   return (
-    <Feature
+    <FeatureSplit
       id="produto"
-      eyebrow="Prontuário"
-      title={["Prontuário feito", "para saúde pélvica"]}
+      title={
+        <>
+          Prontuário feito
+          <span className="block text-primary/60">para saúde pélvica</span>
+        </>
+      }
       text="Fichas de anamnese específicas para a pélvica e para a gestação, exame físico e evolução no mesmo registro, escritos por você e ligados a cada consulta."
       items={[
         {
-          icon: ClipboardList,
           title: "Anamnese estruturada",
           text: "Duas fichas: pélvica e gestação, com orientações de “o que investigar” ao lado de cada campo. Rascunho com salvamento automático e histórico de revisões.",
         },
         {
-          icon: Stethoscope,
           title: "Exame físico completo",
           text: "Inspeção, avaliação neurológica, mobilidade de tecidos, função do assoalho pélvico, dor e diagnóstico cinesiológico funcional em um único registro.",
         },
         {
-          icon: TrendingUp,
           title: "Evolução com técnicas aplicadas",
           text: "Cada evolução fica ligada à consulta e às técnicas usadas. Você monta o catálogo de técnicas e acompanha a linha do tempo da paciente.",
         },
@@ -174,20 +185,19 @@ export function Prontuario() {
 
 export function Rotina() {
   return (
-    <Feature
+    <FeatureSplit
       id="rotina"
       muted
-      eyebrow="Rotina"
-      title={["A rotina de quem atende", "em uma só tela"]}
+      flip
+      zoom
+      title="A rotina de quem atende em uma só tela"
       text="Agenda por dia, semana e mês, com aviso de conflito de horário e confirmação por WhatsApp em um clique."
       items={[
         {
-          icon: CalendarDays,
           title: "Agenda que acompanha seu dia",
           text: "Blocos proporcionais à duração, remarcação arrastando e filtro por profissional.",
         },
         {
-          icon: MessageCircle,
           title: "Confirmação por WhatsApp",
           text: "A mensagem já sai pronta, com nome, data, hora e profissional. Você personaliza o texto e envia pelo seu WhatsApp.",
         },
@@ -200,10 +210,9 @@ export function Rotina() {
 
 export function Finance() {
   return (
-    <Feature
+    <FeatureCompact
       id="financeiro"
-      eyebrow="Financeiro"
-      title={["Financeiro simples,", "direto da agenda"]}
+      title="Financeiro simples, direto da agenda"
       text="Receitas e despesas, resumo do mês, parcelamento e baixa direto na tela. Dá para receber a consulta a partir da própria agenda."
       screen="financeiro"
       alt="Financeiro do mês com receitas, despesas, faturas pendentes e a lista de registros financeiros"
@@ -212,44 +221,39 @@ export function Finance() {
 }
 
 export function Security() {
-  const cards: Item[] = [
-    {
-      icon: BrainCog,
-      title: "Sem inteligência artificial",
-      text: "Na saúde, a decisão é sua. O prontuário não é escrito, resumido nem interpretado por IA: o que está registrado é o que você registrou.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Pensado para a LGPD",
-      text: "Registro da base legal dos dados sensíveis, aceite de termos com histórico e consentimento da paciente.",
-    },
-    {
-      icon: Download,
-      title: "Seus dados são seus",
-      text: "Exporte um pacote completo com os seus dados quando quiser, inclusive depois do encerramento do contrato.",
-    },
-  ];
   return (
-    <section id="seguranca" className="sec bg-muted/60">
+    <section id="seguranca" className="sec">
       <div className="wrap">
-        <h2 className={h2}>Dados sensíveis, tratados com cuidado</h2>
-        <p className={`${lead} max-w-2xl text-balance`}>
-          Segurança, LGPD e o seu controle sobre cada registro, sem inteligência artificial.
-        </p>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {cards.map(({ icon: Icon, title, text }) => (
-            <li
-              key={title}
-              className="rounded-2xl border border-border bg-card p-6 shadow-card md:p-8"
-            >
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary-soft text-primary">
-                <Icon className="h-6 w-6" aria-hidden />
-              </span>
-              <h3 className="mt-5 text-xl font-semibold">{title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-muted-foreground">{text}</p>
-            </li>
-          ))}
-        </ul>
+        <h2 className={`${h2} max-w-3xl text-balance`}>Dados sensíveis, tratados com cuidado</h2>
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-x-8">
+          <div
+            className="on-dark rounded-3xl p-8 text-white sm:p-12 lg:col-span-7"
+            style={heroGround}
+          >
+            <BrainCog className="h-8 w-8 text-[hsl(296_60%_85%)]" aria-hidden />
+            <h3 className="mt-6 text-3xl font-semibold leading-tight sm:text-4xl">
+              Sem inteligência artificial.
+            </h3>
+            <p className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-white/85">
+              Na saúde, a decisão é sua. O prontuário não é escrito, resumido nem interpretado por
+              IA: o que está registrado é o que você registrou.
+            </p>
+          </div>
+          <div className="lg:col-span-5 lg:self-center">
+            <Rows
+              items={[
+                {
+                  title: "Pensado para a LGPD",
+                  text: "Registro da base legal dos dados sensíveis, aceite de termos com histórico e consentimento da paciente.",
+                },
+                {
+                  title: "Seus dados são seus",
+                  text: "Exporte um pacote completo com os seus dados quando quiser, inclusive depois do encerramento do contrato.",
+                },
+              ]}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -257,15 +261,15 @@ export function Security() {
 
 export function ComingSoon() {
   return (
-    <section id="em-breve" className="sec on-dark text-white" style={heroGround}>
-      <div className="wrap grid items-center gap-8 lg:grid-cols-12 lg:gap-x-6">
-        <div className="lg:col-span-5">
-          <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-white">
-            <Smartphone className="h-4 w-4" aria-hidden /> Em breve
-          </p>
-          <h2 className={h2}>App da paciente</h2>
-        </div>
-        <p className="text-pretty text-lg leading-relaxed text-white/80 lg:col-span-7 lg:col-start-6">
+    <section id="em-breve" className="sec bg-primary-soft">
+      <div className="wrap grid items-center gap-6 lg:grid-cols-12 lg:gap-x-6">
+        <h2 className={`${h2} lg:col-span-5`}>
+          App da paciente
+          <span className="ml-3 inline-flex translate-y-[-0.2em] items-center gap-1.5 rounded-full bg-primary px-3 py-1 align-middle text-sm font-semibold leading-none [word-spacing:0.12em] text-primary-foreground">
+            <Smartphone className="h-3.5 w-3.5" aria-hidden /> Em breve
+          </span>
+        </h2>
+        <p className="text-pretty text-lg leading-relaxed text-foreground/80 lg:col-span-7 lg:col-start-6">
           A paciente acessa suas consultas e seu plano de tratamento, e registra o diário miccional
           e o diário evacuatório em casa, sem depender da memória na hora da consulta. Você
           acompanha tudo no prontuário.
@@ -299,7 +303,8 @@ export function Community() {
       <div className="wrap text-center">
         <h2 className={`${h2} mx-auto max-w-3xl text-balance`}>Evoluímos com quem atende</h2>
         <p className={`${lead} mx-auto max-w-2xl text-balance`}>
-          Desde o início, junto com profissionais que atendem todos os dias.
+          A soupelvi foi fundada pela fisioterapeuta pélvica Carol Lazzarim, que usa a plataforma no
+          dia a dia com outras profissionais que atendem todos os dias.
           <br />
           Toda sugestão enviada dentro da plataforma entra nos nossos planos.
         </p>
@@ -476,12 +481,16 @@ export function Closing() {
   return (
     <footer className="sec closing on-dark text-white" style={heroGround}>
       <div className="wrap">
-        <h2 className="text-4xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
-          {SIGNUPS_PAUSED ? "Em breve disponível." : <>Experimente a soupelvi por 14&nbsp;dias.</>}
+        <h2 className="text-[2rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
+          {SIGNUPS_PAUSED ? (
+            "Atenda sem caderno nem planilha."
+          ) : (
+            <>Experimente a soupelvi por 14&nbsp;dias.</>
+          )}
         </h2>
         <p className="mt-6 max-w-4xl text-lg text-white/80">
           {SIGNUPS_PAUSED
-            ? "Deixe seu nome e e-mail na lista de espera e avisamos assim que a soupelvi estiver disponível."
+            ? "A soupelvi ainda não abriu. Deixe seu nome e e-mail na lista de espera e avisamos por e-mail assim que ela estiver disponível. Entrar na lista não cria conta nem gera cobrança."
             : "Crie sua conta com nome e e-mail e contrate só se fizer sentido para você."}
         </p>
         <div className="mt-8">

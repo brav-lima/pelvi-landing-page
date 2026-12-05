@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:00:00Z",
+  "title": "Design System: soupelvi",
+  "extensions": {
+    "colorMeta": {
+      "ameixa": {
+        "role": "primary",
+        "displayName": "Ameixa Pelvi",
+        "canonical": "hsl(296 28% 32%)",
+        "tonalRamp": [
+          "#1E0F20",
+          "#331B35",
+          "#4E2C51",
+          "#653B69",
+          "#8A5E8E",
+          "#B08DB3",
+          "#D9C4DB",
+          "#F4EBF5"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "hsl(290 6% 98%)",
+        "tonalRamp": [
+          "#1E151F",
+          "#3A303B",
+          "#54454E",
+          "#7E727C",
+          "#A89FA7",
+          "#C9C4C9",
+          "#E2DFE2",
+          "#FAF9FA"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Títulos de seção em Plus Jakarta Sans."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido em Inter."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrow em maiúsculas acima do título."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft",
+        "value": "0 10px 30px -12px hsl(296 28% 32% / 0.18)",
+        "purpose": "Telas do produto sobre fundo claro."
+      },
+      {
+        "name": "card",
+        "value": "0 4px 16px -8px hsl(290 18% 10% / 0.08)",
+        "purpose": "Cartões de passo e lista."
+      },
+      {
+        "name": "hero-glow",
+        "value": "0 0 0 1px hsl(296 28% 60% / 0.15), 0 30px 120px -20px hsl(296 28% 50% / 0.55)",
+        "purpose": "Tela do produto no hero escuro."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fade-up",
+        "value": "0.7s ease-out",
+        "purpose": "Entrada do conteúdo do hero."
+      },
+      {
+        "name": "hero-rise",
+        "value": "0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.5s",
+        "purpose": "Sistema sobe depois do risco à caneta."
+      },
+      {
+        "name": "specular-press",
+        "value": "0.25s cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Encolhe o botão ao clicar."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA único em ameixa sólida.",
+      "html": "<button class=\"ds-btn\">Entrar na lista de espera</button>",
+      "css": ".ds-btn{background:#653B69;color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 24px;font:500 15px Inter,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.2,.8,.2,1)}.ds-btn:hover{background:#4E2C51}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #653B69;outline-offset:3px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Cartão de passo com disco de ícone.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-disc\">1</span><h3>Crie a conta</h3><p>Nome e e-mail, sem cartão.</p></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #E2DFE2;border-radius:16px;padding:24px;box-shadow:0 4px 16px -8px hsl(290 18% 10% / .08);font-family:Inter,system-ui,sans-serif;color:#1E151F}.ds-disc{display:grid;place-items:center;width:44px;height:44px;border-radius:9999px;background:#653B69;color:#fff;font-weight:600}.ds-card h3{font:600 20px 'Plus Jakarta Sans',Inter,sans-serif;margin:16px 0 4px}.ds-card p{margin:0;color:#54454E}"
+    },
+    {
+      "name": "Section Title",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Título de seção; a segunda linha em ameixa só no Prontuário.",
+      "html": "<h2 class=\"ds-h\">Prontuário feito<span>para saúde pélvica</span></h2>",
+      "css": ".ds-h{font:600 36px/1.15 'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.01em;color:#1E151F;margin:0}.ds-h span{display:block;color:rgba(101,59,105,.6)}"
+    },
+    {
+      "name": "Promo Chip",
+      "kind": "chip",
+      "refersTo": "chip-promo",
+      "description": "Selo pílula sobre o hero escuro.",
+      "html": "<span class=\"ds-chip\">Purple Week</span>",
+      "css": ".ds-chip{display:inline-block;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:9999px;padding:6px 16px;font:500 14px Inter,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Caderno Reescrito",
+    "overview": "A página conta uma troca: o caderno e a planilha são riscados à caneta e o sistema ocupa o lugar. A ameixa é a cor da marca e do cuidado: escura e viva no hero, calma e clara no resto. O tom é de colega para colega, nunca de software corporativo. Tudo que é prova vem do produto real, em telas com dados fictícios.",
+    "keyCharacteristics": [
+      "Ameixa como única cor de marca; neutros levemente arroxeados, nunca cinza puro.",
+      "Hero escuro com luz borrada em ameixa; corpo claro e papel.",
+      "Telas reais do produto no lugar de ilustrações.",
+      "Risco à caneta como assinatura gráfica.",
+      "Cantos generosos e sombras tingidas de ameixa."
+    ],
+    "rules": [
+      {
+        "name": "The Ameixa-Only Rule",
+        "body": "Ameixa é a única cor de marca. Verde, âmbar e azul existem só como estado semântico dentro das telas do produto.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted-Neutral Rule",
+        "body": "Nenhum cinza puro: todo neutro carrega matiz 290 a 296.",
+        "section": "colors"
+      },
+      {
+        "name": "The Second-Line Rule",
+        "body": "A segunda linha em ameixa a 60% aparece em um único título, o do recurso que decide a troca (Prontuário). Em todos os outros, o título é de uma cor só.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plum-Tint Rule",
+        "body": "Sombras nunca são pretas: sempre ameixa ou tinta arroxeada.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar ameixa (#653B69) como única cor de marca e reservar o CTA principal para ela.",
+      "Do mostrar o produto real em public/screens, com dados fictícios.",
+      "Do manter o texto em português do Brasil, com \"soupelvi\" em minúsculas.",
+      "Do tingir sombras e neutros de ameixa.",
+      "Do respeitar prefers-reduced-motion e manter alvos de toque de 44px ou mais."
+    ],
+    "donts": [
+      "Don't vender a soupelvi com IA, robôs ou brilhos \"mágicos\" (ela não usa IA); o ícone de cérebro só aparece no cartão \"Sem inteligência artificial\".",
+      "Don't inventar depoimentos, números de clientes ou métricas.",
+      "Don't usar cinza puro, preto puro ou sombras pretas.",
+      "Don't usar mais de um CTA principal por tela, nem gradientes de texto.",
+      "Don't repetir o movimento de entrada em seções abaixo do hero; a página é quieta depois da abertura.",
+      "Don't pôr rótulo em maiúsculas acima de título nem repetir o mesmo molde (título, lead, tela, três cartões) em seções seguidas."
+    ]
+  }
+}
