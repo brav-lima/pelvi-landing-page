@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LegalLayout, CONTACT_EMAIL } from "@/components/pelvi/LegalLayout";
+import { LegalLayout, PRIVACY_EMAIL } from "@/components/pelvi/LegalLayout";
 
 const SITE_URL = "https://www.soupelvi.com.br";
 
@@ -31,7 +31,7 @@ function Privacidade() {
       <p>
         <strong>Blvckship Tecnologia LTDA</strong>, CNPJ 69.304.059/0001-70, Edifício Primavera
         Office, Florianópolis/SC. Contato para assuntos de privacidade:{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
       </p>
 
       <h2>2. Dados que coletamos</h2>
@@ -129,7 +129,7 @@ function Privacidade() {
       </ul>
       <p>
         Para exercer esses direitos, escreva para{" "}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Você também pode se descadastrar
+        <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>. Você também pode se descadastrar
         pelo link presente nos nossos e-mails. Se entender que seus direitos não foram atendidos,
         pode recorrer à Autoridade Nacional de Proteção de Dados (ANPD).
       </p>

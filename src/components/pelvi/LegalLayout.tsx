@@ -4,6 +4,7 @@ import { Footer } from "@/components/pelvi/sections";
 
 export const LEGAL_UPDATED_AT = "9 de dezembro de 2026";
 export const CONTACT_EMAIL = "admin@soupelvi.com.br";
+export const PRIVACY_EMAIL = "privacidade@soupelvi.com.br";
 export const SUPPORT_EMAIL = "suporte@soupelvi.com.br";
 
 export function LegalLayout({
