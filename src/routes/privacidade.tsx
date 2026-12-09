@@ -188,10 +188,33 @@ function Privacidade() {
 
       <h3>Compartilhamento e segurança</h3>
       <p>
-        Não vendemos dados de pacientes. Eles são compartilhados apenas com a sua clínica e com
-        prestadores de infraestrutura que nos ajudam a operar a plataforma, sob as nossas
-        instruções, ou quando a lei exigir. Usamos conexão criptografada (HTTPS) e controle de
-        acesso para proteger esses dados.
+        Não vendemos dados de pacientes. Eles são compartilhados apenas com a sua clínica e com os
+        prestadores (suboperadores) que nos ajudam a operar a plataforma, sob as nossas instruções,
+        ou quando a lei exigir:
+      </p>
+      <ul>
+        <li>
+          <strong>Hostinger</strong>: hospedagem da plataforma e do banco de dados, em servidor no
+          Brasil (Campinas);
+        </li>
+        <li>
+          <strong>Backblaze (B2)</strong>: cópias de segurança;
+        </li>
+        <li>
+          <strong>Resend</strong>: envio dos e-mails da plataforma, como o convite e a redefinição
+          de senha;
+        </li>
+        <li>
+          <strong>Sentry</strong>: monitoramento de erros, sem o conteúdo clínico;
+        </li>
+        <li>
+          <strong>Expo</strong>: envio das notificações do aplicativo.
+        </li>
+      </ul>
+      <p>
+        Alguns desses prestadores podem armazenar ou processar dados fora do Brasil. Nesses casos,
+        adotamos as salvaguardas da LGPD para transferência internacional (art. 33). Usamos conexão
+        criptografada (HTTPS) e controle de acesso para proteger os dados.
       </p>
 
       <h3>Como pedir acesso, correção ou exclusão</h3>
