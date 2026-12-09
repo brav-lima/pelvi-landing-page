@@ -10,7 +10,7 @@ export const Route = createFileRoute("/termos")({
       {
         name: "description",
         content:
-          "Termos de uso do site e da lista de espera da plataforma soupelvi, para fisioterapeutas pélvicas.",
+          "Termos de uso do site e do formulário de interesse da plataforma soupelvi, para fisioterapeutas pélvicas.",
       },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/termos` }],
@@ -22,9 +22,9 @@ function Termos() {
   return (
     <LegalLayout title="Termos de uso">
       <p>
-        Estes Termos de uso regulam o acesso ao site <strong>www.soupelvi.com.br</strong> e a lista
-        de espera da plataforma soupelvi. Ao navegar no site ou enviar o formulário da lista de
-        espera, você declara ter lido e concordado com estes Termos e com a{" "}
+        Estes Termos de uso regulam o acesso ao site <strong>www.soupelvi.com.br</strong> e o
+        formulário de interesse da plataforma soupelvi. Ao navegar no site ou enviar o formulário
+        "Tenho interesse", você declara ter lido e concordado com estes Termos e com a{" "}
         <Link to="/privacidade">Política de Privacidade</Link>.
       </p>
 
@@ -39,39 +39,40 @@ function Termos() {
       <h2>2. O que este site oferece</h2>
       <p>
         O site apresenta a plataforma e permite que profissionais de fisioterapia pélvica informem
-        nome e e-mail para entrar na lista de espera da plataforma, que está em reestruturação e
-        ainda não está disponível para contratação. Entrar na lista não cria conta, não inicia
+        nome, e-mail e WhatsApp para manifestar interesse. O acesso à plataforma é liberado por
+        convite, e não há cadastro direto pelo site. Manifestar interesse não cria conta, não inicia
         período de teste e não gera cobrança.
       </p>
 
-      <h2>3. Lista de espera</h2>
+      <h2>3. Manifestação de interesse e acesso por convite</h2>
       <ul>
         <li>Você deve ser maior de 18 anos e informar dados verdadeiros e que sejam seus.</li>
         <li>
-          Usaremos seu e-mail para avisar quando a plataforma estiver disponível. Não há garantia de
-          data de abertura nem de vaga.
+          Usaremos seu WhatsApp e seu e-mail para entrar em contato e liberar o seu acesso. Não há
+          garantia de prazo de resposta nem de que o acesso será liberado.
         </li>
         <li>
-          O acesso, a contratação e o uso da plataforma estarão sujeitos às condições apresentadas
-          quando ela for aberta, que poderão exigir a aceitação de termos específicos.
+          Quem recebe o convite pode usar a plataforma por 14 dias, sem pagar e sem informar cartão.
+          Depois disso, a contratação é opcional, feita dentro da plataforma, e o acesso e o uso
+          estão sujeitos às condições apresentadas nela, que poderão exigir a aceitação de termos
+          específicos.
         </li>
-        <li>
-          Você pode pedir a remoção dos seus dados da lista a qualquer momento, pelo nosso contato.
-        </li>
+        <li>Você pode pedir a remoção dos seus dados a qualquer momento, pelo nosso contato.</li>
       </ul>
 
       <h2>4. Comunicações</h2>
       <p>
-        Ao entrar na lista de espera, você concorda em receber e-mails sobre a disponibilidade e as
-        novidades da plataforma. Não enviamos spam e os e-mails promocionais trazem opção de
-        descadastro.
+        Ao manifestar interesse, você concorda em receber e-mails da soupelvi sobre o seu acesso, a
+        disponibilidade e as novidades da plataforma. Não enviamos spam e os e-mails promocionais
+        trazem opção de descadastro.
       </p>
 
       <h2>5. Dados pessoais</h2>
       <p>
-        Coletamos nome e e-mail, informados por você, além de métricas agregadas de navegação por
-        meio de analytics sem cookies, tratados conforme a Lei Geral de Proteção de Dados (Lei nº
-        13.709/2018). Os detalhes estão na <Link to="/privacidade">Política de Privacidade</Link>.
+        Coletamos nome, e-mail e WhatsApp, informados por você, além de métricas agregadas de
+        navegação por meio de analytics sem cookies, tratados conforme a Lei Geral de Proteção de
+        Dados (Lei nº 13.709/2018). Os detalhes estão na{" "}
+        <Link to="/privacidade">Política de Privacidade</Link>.
       </p>
 
       <h2>6. Uso adequado</h2>

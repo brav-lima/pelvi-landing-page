@@ -2,7 +2,6 @@ import { ClipboardCheck, MessageCircle, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/pelvi/product-ui";
 import { SignupButton } from "@/components/pelvi/sections";
-import { ANNUAL_LIST_PRICE, PURPLE_WEEK, annualPrice, formatBRL } from "@/lib/promo";
 import { SIGNUPS_PAUSED } from "@/lib/signups";
 import "./hero.css";
 
@@ -75,12 +74,6 @@ export function Hero() {
 
       <div className="wrap relative text-center">
         <div className="animate-fade-up">
-          {PURPLE_WEEK && (
-            <p className="mx-auto mb-6 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium text-white">
-              Purple Week, até 30/11: plano anual de {formatBRL(ANNUAL_LIST_PRICE)} por{" "}
-              <strong className="font-semibold">{formatBRL(annualPrice)}</strong>
-            </p>
-          )}
           <h1 className="mx-auto max-w-5xl font-semibold tracking-tight">
             <span className="block text-[2.5rem] leading-[1.08] sm:text-6xl lg:text-[4.25rem]">
               Chega de <Strike>caderno</Strike> e <Strike delay="0.8s">planilha</Strike>.
@@ -104,16 +97,12 @@ export function Hero() {
               variant="outline"
               className="h-12 w-full rounded-xl border-white/30 bg-transparent px-7 text-white hover:bg-white/10 hover:text-white sm:w-auto"
             >
-              {SIGNUPS_PAUSED ? (
-                <a href="#produto">Conhecer a plataforma</a>
-              ) : (
-                <a href="#planos">Ver preços</a>
-              )}
+              <a href="#planos">Ver preços</a>
             </Button>
           </div>
           <ul className="mx-auto mt-5 flex max-w-2xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-base leading-relaxed text-white/90">
             {(SIGNUPS_PAUSED
-              ? ["Em breve disponível", "Sem inteligência artificial"]
+              ? ["Acesso por convite", "14 dias para usar", "Sem inteligência artificial"]
               : ["14 dias para usar", "Sem cartão", "Sem inteligência artificial"]
             ).map((t) => (
               <li key={t} className="whitespace-nowrap">

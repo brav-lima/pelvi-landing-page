@@ -12,14 +12,7 @@ import { specularPlum } from "@/lib/specular";
 import { Logo } from "@/components/pelvi/Logo";
 import { Screen, StepsFragment } from "@/components/pelvi/product-ui";
 import { SIGNUPS_PAUSED } from "@/lib/signups";
-import {
-  ANNUAL_LIST_PRICE,
-  PURPLE_WEEK,
-  annualCashPrice,
-  annualInstallment,
-  annualPrice,
-  formatBRL,
-} from "@/lib/promo";
+import { MONTHLY_PRICE, formatBRL } from "@/lib/promo";
 
 /* ------------------------------------------------------------------ */
 /* AÇÃO PRINCIPAL                                                       */
@@ -33,7 +26,7 @@ export function SignupButton({ className = "" }: { className?: string }) {
       {...specularPlum}
       className={`min-h-12 w-full sm:w-auto ${className}`}
     >
-      {SIGNUPS_PAUSED ? "Entrar na lista de espera" : "Experimente por 14 dias"}{" "}
+      {SIGNUPS_PAUSED ? "Tenho interesse" : "Experimente por 14 dias"}{" "}
       <ArrowRight className="h-4 w-4" aria-hidden />
     </SpecularButton>
   );
@@ -51,7 +44,9 @@ export function Steps() {
       <div className="wrap">
         <h2 className={`${h2} text-center`}>Comece sem cartão</h2>
         <p className={`${lead} mx-auto max-w-2xl text-center`}>
-          Você tem 14 dias para usar sem pagar e só contrata se fizer sentido.
+          {SIGNUPS_PAUSED
+            ? "O acesso é liberado por convite. Você tem 14 dias para usar sem pagar e só contrata se fizer sentido."
+            : "Você tem 14 dias para usar sem pagar e só contrata se fizer sentido."}
         </p>
         <div className="mt-10">
           <StepsFragment />
@@ -349,15 +344,19 @@ const faq = [
   },
   {
     q: "Cartão nos 14 dias iniciais",
-    a: "Não. Você cria a conta com nome e e-mail e usa por 14 dias. O pagamento só aparece se você decidir contratar.",
+    a: SIGNUPS_PAUSED
+      ? "Não. Depois que liberarmos o seu acesso, você usa por 14 dias sem informar cartão. O pagamento só aparece se você decidir contratar."
+      : "Não. Você cria a conta com nome e e-mail e usa por 14 dias. O pagamento só aparece se você decidir contratar.",
   },
   {
-    q: "Cadastro por e-mail",
-    a: "Você recebe um link por e-mail, completa o seu cadastro e já entra na plataforma para usar por 14 dias.",
+    q: SIGNUPS_PAUSED ? "Como consigo acesso" : "Cadastro por e-mail",
+    a: SIGNUPS_PAUSED
+      ? "O acesso é liberado por convite. Clique em “Tenho interesse”, deixe seu nome, e-mail e WhatsApp, e entramos em contato para liberar o seu acesso. Você então usa a plataforma por 14 dias."
+      : "Você recebe um link por e-mail, completa o seu cadastro e já entra na plataforma para usar por 14 dias.",
   },
   {
     q: "Pagamento depois dos 14 dias",
-    a: "Dentro da plataforma, na área de assinatura. Você escolhe entre mensal e anual, e o anual aceita Pix, cartão à vista ou parcelado em até 12 vezes.",
+    a: "Dentro da plataforma, na área de assinatura. O plano é mensal, no cartão de crédito ou débito. Recomendamos o crédito, para a renovação automática.",
   },
   {
     q: "Cancelamento do plano",
@@ -369,20 +368,6 @@ const faq = [
   },
 ];
 
-// Com os cadastros pausados, as dúvidas sobre teste, preço e pagamento saem do ar.
-const WAITLIST_FAQ = [
-  {
-    q: "Quando a soupelvi estará disponível?",
-    a: "Em breve. Quem entra na lista de espera recebe um aviso por e-mail assim que abrirmos.",
-  },
-  {
-    q: "O que acontece quando eu entro na lista?",
-    a: "Guardamos seu nome e e-mail só para avisar quando abrirmos. Entrar na lista não cria conta nem gera cobrança.",
-  },
-  faq[1],
-  faq[faq.length - 1],
-];
-
 export function Pricing() {
   return (
     <section id="planos" className="sec">
@@ -392,38 +377,30 @@ export function Pricing() {
             Um plano, tudo liberado
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Você usa por 14 dias sem pagar e só paga se decidir continuar.
+            {SIGNUPS_PAUSED
+              ? "Acesso por convite: você usa por 14 dias sem pagar e só paga se decidir continuar."
+              : "Você usa por 14 dias sem pagar e só paga se decidir continuar."}
           </p>
         </div>
         <div className="lg:col-span-7 lg:col-start-6">
           <div className="rounded-2xl border border-border bg-card p-6 shadow-soft md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xl font-semibold">Plano único, tudo liberado</h3>
-              {PURPLE_WEEK && (
-                <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary-foreground">
-                  Purple Week
-                </span>
-              )}
             </div>
             <p className="mt-2 text-base text-muted-foreground">
-              Todos os recursos da plataforma em um só plano, no pagamento anual:
+              Todos os recursos da plataforma em um só plano, com pagamento mensal:
             </p>
             <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
-              {PURPLE_WEEK && (
-                <span className="text-lg text-muted-foreground line-through">
-                  {formatBRL(ANNUAL_LIST_PRICE)}
-                </span>
-              )}
               <span className="font-display text-5xl font-bold text-primary">
-                {formatBRL(annualPrice)}
+                {formatBRL(MONTHLY_PRICE)}
               </span>
-              <span className="text-muted-foreground">por ano</span>
+              <span className="text-muted-foreground">por mês</span>
             </p>
             <ul className="mt-6 space-y-3 text-base">
               {[
-                `À vista no Pix ou no cartão: ${formatBRL(annualCashPrice)} (10% de desconto)`,
-                `Ou em até 12x de ${formatBRL(annualInstallment)} no cartão`,
-                "Prefere pagar por mês? Escolha o mensal dentro da plataforma",
+                "Cartão de crédito ou débito, dentro da plataforma",
+                "Crédito recomendado, para a renovação automática",
+                "Cancelamento feito dentro da plataforma",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-2.5">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden />
@@ -451,12 +428,12 @@ export function Faq() {
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             {SIGNUPS_PAUSED
-              ? "O que você precisa saber enquanto a soupelvi não abre."
+              ? "Do acesso ao cancelamento, o que você precisa saber antes de começar."
               : "Do cadastro ao cancelamento, o que você precisa saber antes de começar."}
           </p>
         </div>
         <Accordion type="single" collapsible className="lg:col-span-7 lg:col-start-6">
-          {(SIGNUPS_PAUSED ? WAITLIST_FAQ : faq).map((f) => (
+          {faq.map((f) => (
             <AccordionItem key={f.q} value={f.q} className="border-border">
               <AccordionTrigger className="gap-4 py-5 text-lg font-semibold hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
                 {f.q}
@@ -482,15 +459,11 @@ export function Closing() {
     <footer className="sec closing on-dark text-white" style={heroGround}>
       <div className="wrap">
         <h2 className="text-[2rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
-          {SIGNUPS_PAUSED ? (
-            "Atenda sem caderno nem planilha."
-          ) : (
-            <>Experimente a soupelvi por 14&nbsp;dias.</>
-          )}
+          <>Experimente a soupelvi por 14&nbsp;dias.</>
         </h2>
         <p className="mt-6 max-w-4xl text-lg text-white/80">
           {SIGNUPS_PAUSED
-            ? "A soupelvi ainda não abriu. Deixe seu nome e e-mail na lista de espera e avisamos por e-mail assim que ela estiver disponível. Entrar na lista não cria conta nem gera cobrança."
+            ? "Deixe seu nome, e-mail e WhatsApp e falamos com você para liberar o seu acesso. Contrate só se fizer sentido para você."
             : "Crie sua conta com nome e e-mail e contrate só se fizer sentido para você."}
         </p>
         <div className="mt-8">
@@ -512,18 +485,19 @@ export function Closing() {
                 ["#financeiro", "Financeiro"],
                 ["#planos", "Planos"],
                 ["#faq", "Perguntas"],
-              ]
-                .filter(([href]) => !(SIGNUPS_PAUSED && href === "#planos"))
-                .map(([href, label]) => (
-                  <a key={href} href={href} className={legalLink}>
-                    {label}
-                  </a>
-                ))}
+              ].map(([href, label]) => (
+                <a key={href} href={href} className={legalLink}>
+                  {label}
+                </a>
+              ))}
               <Link to="/termos" className={legalLink}>
                 Termos de uso
               </Link>
               <Link to="/privacidade" className={legalLink}>
                 Privacidade
+              </Link>
+              <Link to="/suporte-paciente" className={legalLink}>
+                Suporte ao paciente
               </Link>
             </nav>
             <p className="mt-2">© 2026 soupelvi · Feito no Brasil</p>
@@ -561,6 +535,9 @@ export function Footer() {
               </Link>
               <Link to="/privacidade" className={legalLink}>
                 Privacidade
+              </Link>
+              <Link to="/suporte-paciente" className={legalLink}>
+                Suporte ao paciente
               </Link>
             </nav>
             <p>© 2026 soupelvi · Feito no Brasil</p>

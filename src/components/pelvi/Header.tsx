@@ -14,7 +14,7 @@ const allLinks = [
   { href: "#faq", label: "Dúvidas" },
 ];
 
-const links = SIGNUPS_PAUSED ? allLinks.filter((l) => l.href !== "#planos") : allLinks;
+const links = allLinks;
 
 const linkBase = "inline-flex min-h-11 items-center text-[0.95rem] transition-colors";
 const linkLight = `${linkBase} text-muted-foreground hover:text-foreground`;
@@ -32,9 +32,9 @@ export function Header() {
   // Sobre o hero escuro o cabeçalho é transparente; vira barra clara ao rolar ou com o menu aberto.
   const onDark = !scrolled && !open;
   const linkClass = onDark ? linkOnDark : linkLight;
-  const label = SIGNUPS_PAUSED ? "Entrar na lista de espera" : "Experimente por 14 dias";
+  const label = SIGNUPS_PAUSED ? "Tenho interesse" : "Experimente por 14 dias";
   // No celular o botão do cabeçalho fica visível em toda a rolagem, então o rótulo é curto.
-  const shortLabel = SIGNUPS_PAUSED ? "Lista de espera" : "Testar 14 dias";
+  const shortLabel = SIGNUPS_PAUSED ? "Tenho interesse" : "Testar 14 dias";
   return (
     <header
       className={`nav fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${

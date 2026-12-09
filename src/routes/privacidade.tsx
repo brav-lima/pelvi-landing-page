@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LegalLayout, CONTACT_EMAIL } from "@/components/pelvi/LegalLayout";
+import { LegalLayout, CONTACT_EMAIL, SUPPORT_EMAIL } from "@/components/pelvi/LegalLayout";
 
 const SITE_URL = "https://www.soupelvi.com.br";
 
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/privacidade")({
       {
         name: "description",
         content:
-          "Como a soupelvi coleta, usa e protege seu nome e e-mail na lista de espera da plataforma e os dados de navegação do site, conforme a LGPD.",
+          "Como a soupelvi coleta, usa e protege os dados do site (nome, e-mail, WhatsApp e navegação) e os dados de pacientes no portal liberado pela clínica (CPF, contato e diários de saúde), conforme a LGPD.",
       },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/privacidade` }],
@@ -22,9 +22,9 @@ function Privacidade() {
   return (
     <LegalLayout title="Política de privacidade">
       <p>
-        Esta Política explica como tratamos seus dados pessoais quando você entra na lista de espera
-        da soupelvi, em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº
-        13.709/2018). Ela complementa os <Link to="/termos">Termos de uso</Link>.
+        Esta Política explica como tratamos seus dados pessoais quando você manifesta interesse na
+        soupelvi, em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
+        Ela complementa os <Link to="/termos">Termos de uso</Link>.
       </p>
 
       <h2>1. Controlador</h2>
@@ -37,7 +37,8 @@ function Privacidade() {
       <h2>2. Dados que coletamos</h2>
       <ul>
         <li>
-          <strong>Nome e e-mail</strong>, informados por você no formulário da lista de espera.
+          <strong>Nome, e-mail e WhatsApp</strong>, informados por você no formulário "Tenho
+          interesse".
         </li>
         <li>
           Dados técnicos básicos de acesso (como endereço IP e tipo de navegador), registrados
@@ -50,14 +51,17 @@ function Privacidade() {
           identificam você diretamente.
         </li>
       </ul>
-      <p>Não coletamos dados de pacientes nem dados pessoais sensíveis por este site.</p>
+      <p>
+        Este site não coleta dados de pacientes nem dados pessoais sensíveis. Os dados de pacientes
+        tratados no portal são descritos na <a href="#pacientes">seção 10</a>.
+      </p>
 
       <h2>3. Para que usamos</h2>
       <ul>
-        <li>Registrar seu interesse na lista de espera.</li>
+        <li>Registrar seu interesse na plataforma.</li>
         <li>
-          Avisar você por e-mail quando a plataforma estiver disponível e enviar novidades sobre
-          ela.
+          Entrar em contato com você por WhatsApp ou e-mail para liberar o seu acesso por convite e
+          enviar novidades sobre a plataforma.
         </li>
         <li>Responder a contatos e pedidos relacionados aos seus dados.</li>
         <li>Manter a segurança e prevenir abusos no site.</li>
@@ -69,12 +73,12 @@ function Privacidade() {
 
       <h2>4. Base legal</h2>
       <p>
-        O tratamento de nome e e-mail se baseia no seu <strong>consentimento</strong> (art. 7º, I,
-        da LGPD), dado ao entrar na lista de espera, para avisá-lo da disponibilidade da plataforma
-        e enviar comunicações sobre ela. Os registros técnicos de acesso se baseiam no nosso
-        legítimo interesse em manter o site seguro (art. 7º, IX), assim como as métricas agregadas
-        de uso, que usamos para melhorar o site. Você pode retirar o consentimento a qualquer
-        momento.
+        O tratamento de nome, e-mail e WhatsApp se baseia no seu <strong>consentimento</strong>{" "}
+        (art. 7º, I, da LGPD), dado ao enviar o formulário "Tenho interesse", para entrarmos em
+        contato sobre o seu acesso à plataforma e enviarmos comunicações sobre ela. Os registros
+        técnicos de acesso se baseiam no nosso legítimo interesse em manter o site seguro (art. 7º,
+        IX), assim como as métricas agregadas de uso, que usamos para melhorar o site. Você pode
+        retirar o consentimento a qualquer momento.
       </p>
 
       <h2>5. Com quem compartilhamos</h2>
@@ -84,11 +88,12 @@ function Privacidade() {
       </p>
       <ul>
         <li>
-          <strong>Cloudflare (Turnstile)</strong>: verificação anti-robô no formulário da lista de
-          espera;
+          <strong>Cloudflare (Turnstile)</strong>: verificação anti-robô no formulário "Tenho
+          interesse";
         </li>
         <li>
-          <strong>Resend</strong>: armazenamento da lista de contatos e envio dos e-mails;
+          <strong>Resend</strong>: armazenamento da lista de contatos (nome, e-mail e WhatsApp) e
+          envio dos e-mails;
         </li>
         <li>
           <strong>Vercel</strong>: hospedagem do site, registros técnicos de acesso e métricas de
@@ -103,9 +108,9 @@ function Privacidade() {
 
       <h2>6. Por quanto tempo guardamos</h2>
       <p>
-        Mantemos nome e e-mail enquanto a lista de espera estiver ativa e até você pedir a remoção
-        ou se descadastrar. Se isso acontecer, removemos seus dados, salvo quando a lei exigir a
-        guarda por mais tempo.
+        Mantemos nome, e-mail e WhatsApp enquanto houver interesse em manter contato com você sobre
+        a plataforma, ou até você pedir a remoção ou se descadastrar. Se isso acontecer, removemos
+        seus dados, salvo quando a lei exigir a guarda por mais tempo.
       </p>
 
       <h2>7. Seus direitos</h2>
@@ -145,7 +150,71 @@ function Privacidade() {
         necessário, pediremos seu consentimento.
       </p>
 
-      <h2>10. Alterações</h2>
+      <h2 id="pacientes">10. Pacientes: portal e aplicativo da soupelvi</h2>
+      <p>
+        Esta seção vale para você que é paciente de uma clínica ou fisioterapeuta que usa a soupelvi
+        e acessa o portal ou o aplicativo para pacientes. O acesso é liberado pela sua clínica. Veja
+        como entrar e onde pedir ajuda em <Link to="/suporte-paciente">Suporte ao paciente</Link>.
+      </p>
+
+      <h3>Quem é responsável pelos seus dados</h3>
+      <p>
+        Pela LGPD, a <strong>clínica</strong> que atende você é a <strong>controladora</strong> dos
+        seus dados: ela decide por que e como eles são usados no seu tratamento. A{" "}
+        <strong>soupelvi (Blvckship Tecnologia LTDA)</strong> é a <strong>operadora</strong>: trata
+        os dados em nome da clínica, só para fornecer a plataforma e seguindo as instruções dela.
+        Não usamos os dados de pacientes para publicidade nem para nossos próprios fins.
+      </p>
+
+      <h3>Dados que o portal e o aplicativo tratam</h3>
+      <ul>
+        <li>
+          <strong>CPF</strong>, usado para identificar você e permitir o seu acesso;
+        </li>
+        <li>
+          <strong>Dados de contato</strong>, como nome, e-mail e telefone, cadastrados pela clínica;
+        </li>
+        <li>
+          <strong>Diários de saúde</strong> e registros que você preenche no aplicativo, como
+          sintomas e evolução entre as sessões, além de informações do seu acompanhamento inseridas
+          pela clínica.
+        </li>
+      </ul>
+      <p>
+        Os diários de saúde são <strong>dados pessoais sensíveis</strong> (art. 11 da LGPD). Eles
+        são tratados para a prestação do serviço de saúde e a tutela da saúde, e ficam acessíveis à
+        sua clínica e aos profissionais por ela autorizados.
+      </p>
+
+      <h3>Compartilhamento e segurança</h3>
+      <p>
+        Não vendemos dados de pacientes. Eles são compartilhados apenas com a sua clínica e com
+        prestadores de infraestrutura que nos ajudam a operar a plataforma, sob as nossas
+        instruções, ou quando a lei exigir. Usamos conexão criptografada (HTTPS) e controle de
+        acesso para proteger esses dados.
+      </p>
+
+      <h3>Como pedir acesso, correção ou exclusão</h3>
+      <p>
+        Como o seu pedido diz respeito a dados que a clínica controla, o caminho mais rápido é falar
+        com <strong>a sua clínica</strong>. Você pode pedir acesso, correção, portabilidade ou
+        exclusão dos seus dados, nos termos do art. 18 da LGPD.
+      </p>
+      <p>
+        Se preferir, escreva para <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>, com o seu
+        nome e a clínica em que você é atendida. Por segurança, podemos pedir uma confirmação da sua
+        identidade. Encaminhamos o pedido à clínica e ajudamos no que for necessário para ele ser
+        atendido, como localizar e exportar ou excluir os dados na plataforma, conforme a decisão
+        dela.
+      </p>
+      <p>
+        A exclusão pode ter limites: a clínica pode ser obrigada por lei ou por norma profissional a
+        guardar o prontuário por um prazo mínimo. Nesse caso, ela explica o motivo e os dados ficam
+        guardados só pelo tempo exigido. Se entender que seus direitos não foram atendidos, você
+        pode recorrer à Autoridade Nacional de Proteção de Dados (ANPD).
+      </p>
+
+      <h2>11. Alterações</h2>
       <p>
         Podemos atualizar esta Política. A versão vigente fica sempre nesta página, com a data da
         última atualização.
