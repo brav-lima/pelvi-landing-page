@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LegalLayout, CONTACT_EMAIL, SUPPORT_EMAIL } from "@/components/pelvi/LegalLayout";
+import { LegalLayout, CONTACT_EMAIL } from "@/components/pelvi/LegalLayout";
 
 const SITE_URL = "https://www.soupelvi.com.br";
 
@@ -196,16 +196,11 @@ function Privacidade() {
 
       <h3>Como pedir acesso, correção ou exclusão</h3>
       <p>
-        Como o seu pedido diz respeito a dados que a clínica controla, o caminho mais rápido é falar
-        com <strong>a sua clínica</strong>. Você pode pedir acesso, correção, portabilidade ou
-        exclusão dos seus dados, nos termos do art. 18 da LGPD.
-      </p>
-      <p>
-        Se preferir, escreva para <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>, com o seu
-        nome e a clínica em que você é atendida. Por segurança, podemos pedir uma confirmação da sua
-        identidade. Encaminhamos o pedido à clínica e ajudamos no que for necessário para ele ser
-        atendido, como localizar e exportar ou excluir os dados na plataforma, conforme a decisão
-        dela.
+        Quem atende os pedidos sobre os seus dados é <strong>a sua clínica</strong>, que é a
+        controladora e define como eles são tratados. Fale com ela para pedir acesso, correção,
+        portabilidade ou exclusão, nos termos do art. 18 da LGPD. A soupelvi não decide sobre esses
+        pedidos: se um deles chegar até nós, encaminhamos à clínica e a apoiamos, quando ela
+        solicitar, para localizar, exportar ou excluir os dados na plataforma.
       </p>
       <p>
         A exclusão pode ter limites: a clínica pode ser obrigada por lei ou por norma profissional a

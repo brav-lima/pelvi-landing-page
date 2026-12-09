@@ -39,10 +39,16 @@ function SuportePaciente() {
         <li>Abra o portal ou o aplicativo da soupelvi.</li>
         <li>Informe o seu CPF, o mesmo que a clínica cadastrou para você, e a sua senha.</li>
       </ol>
+
+      <h2>Esqueci a minha senha</h2>
+      <p>
+        Na tela de entrada do aplicativo, toque em <strong>Esqueci minha senha</strong> e siga as
+        instruções para criar uma nova.
+      </p>
       <p>
         Se o sistema não reconhecer o seu CPF, é provável que o cadastro ainda não tenha sido feito
-        ou que tenha sido feito com outro número. Se você esqueceu a senha ou o convite não
-        funciona, fale com a clínica, que pode reenviar o acesso.
+        ou que tenha sido feito com outro número. Se o convite não funcionar, fale com a clínica,
+        que pode enviar outro.
       </p>
 
       <h2>Onde pedir ajuda</h2>
@@ -57,7 +63,8 @@ function SuportePaciente() {
           aconteceu e o nome da sua clínica. Não envie sua senha nem dados de saúde por e-mail.
         </li>
         <li>
-          <strong>Sobre os seus dados</strong> (acesso, correção ou exclusão): veja a{" "}
+          <strong>Sobre os seus dados</strong> (acesso, correção ou exclusão): fale com a sua
+          clínica. Veja como funciona na{" "}
           <Link to="/privacidade" hash="pacientes">
             seção para pacientes da Política de privacidade
           </Link>
