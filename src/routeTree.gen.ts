@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as SuportePacienteRouteImport } from './routes/suporte-paciente'
 import { Route as TermosRouteImport } from './routes/termos'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
   path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuportePacienteRoute = SuportePacienteRouteImport.update({
+  id: '/suporte-paciente',
+  path: '/suporte-paciente',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermosRoute = TermosRouteImport.update({
   id: '/termos',
   path: '/termos',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/suporte-paciente': typeof SuportePacienteRoute
   '/termos': typeof TermosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/suporte-paciente': typeof SuportePacienteRoute
   '/termos': typeof TermosRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,29 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/suporte-paciente': typeof SuportePacienteRoute
   '/termos': typeof TermosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cadastro' | '/privacidade' | '/termos'
+  fullPaths:
+    '/' | '/cadastro' | '/privacidade' | '/suporte-paciente' | '/termos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cadastro' | '/privacidade' | '/termos'
-  id: '__root__' | '/' | '/cadastro' | '/privacidade' | '/termos'
+  to: '/' | '/cadastro' | '/privacidade' | '/suporte-paciente' | '/termos'
+  id:
+    | '__root__'
+    | '/'
+    | '/cadastro'
+    | '/privacidade'
+    | '/suporte-paciente'
+    | '/termos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CadastroRoute: typeof CadastroRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  SuportePacienteRoute: typeof SuportePacienteRoute
   TermosRoute: typeof TermosRoute
 }
 
@@ -92,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/suporte-paciente': {
+      id: '/suporte-paciente'
+      path: '/suporte-paciente'
+      fullPath: '/suporte-paciente'
+      preLoaderRoute: typeof SuportePacienteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/termos': {
       id: '/termos'
       path: '/termos'
@@ -106,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CadastroRoute: CadastroRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  SuportePacienteRoute: SuportePacienteRoute,
   TermosRoute: TermosRoute,
 }
 export const routeTree = rootRouteImport

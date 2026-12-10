@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { UserPlus, Clock, Wallet } from "lucide-react";
+import { SIGNUPS_PAUSED } from "@/lib/signups";
 
 /* Capturas de tela do sistema (clínica de demonstração, dados fictícios). */
 /*
@@ -107,12 +108,18 @@ export function Screen({
 
 export function StepsFragment() {
   const steps = [
-    { icon: UserPlus, t: "Crie sua conta", d: "Nome e e-mail, sem cartão." },
+    SIGNUPS_PAUSED
+      ? {
+          icon: UserPlus,
+          t: "Diga que tem interesse",
+          d: "Nome, e-mail e WhatsApp. Falamos com você e liberamos o seu acesso.",
+        }
+      : { icon: UserPlus, t: "Crie sua conta", d: "Nome e e-mail, sem cartão." },
     { icon: Clock, t: "Aproveite 14 dias", d: "Use com as suas pacientes." },
     {
       icon: Wallet,
       t: "Contrate se fizer sentido",
-      d: "Pix ou cartão, dentro da plataforma.",
+      d: "Cartão, dentro da plataforma.",
     },
   ];
   return (

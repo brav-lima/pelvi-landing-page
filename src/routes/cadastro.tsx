@@ -11,7 +11,7 @@ import { selfInvite } from "@/server/selfInvite";
 
 export const Route = createFileRoute("/cadastro")({
   head: () => ({
-    meta: [{ title: SIGNUPS_PAUSED ? "Lista de espera — soupelvi" : "Criar conta — soupelvi" }],
+    meta: [{ title: SIGNUPS_PAUSED ? "Tenho interesse — soupelvi" : "Criar conta — soupelvi" }],
   }),
   component: Cadastro,
 });
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/cadastro")({
 function Cadastro() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [error, setError] = useState("");
@@ -29,7 +30,8 @@ function Cadastro() {
     if (!captchaToken) return;
     setStatus("loading");
     try {
-      if (SIGNUPS_PAUSED) await addAudienceContact({ data: { name, email, captchaToken } });
+      if (SIGNUPS_PAUSED)
+        await addAudienceContact({ data: { name, email, whatsapp, captchaToken } });
       else await selfInvite({ data: { name, email, captchaToken } });
       setStatus("done");
     } catch (err) {
@@ -50,11 +52,11 @@ function Cadastro() {
       </header>
       <main className="mx-auto max-w-md px-6 py-12">
         <h1 className="text-3xl font-bold tracking-tight">
-          {SIGNUPS_PAUSED ? "Lista de espera" : "Criar conta"}
+          {SIGNUPS_PAUSED ? "Tenho interesse" : "Criar conta"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {SIGNUPS_PAUSED
-            ? "Os cadastros estão fechados no momento. Deixe seu nome e e-mail e avisamos quando abrirmos novas vagas."
+            ? "O acesso à soupelvi é liberado por convite. Deixe seu nome, e-mail e WhatsApp, falamos com você e liberamos 14 dias para usar."
             : "Experimente a soupelvi por 14 dias. Enviamos um link por e-mail para você concluir o cadastro."}
         </p>
 
@@ -66,8 +68,8 @@ function Cadastro() {
             <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden />
             {SIGNUPS_PAUSED ? (
               <p>
-                <span className="font-semibold">Você está na lista.</span> Avisamos por e-mail
-                quando abrirmos novas vagas.
+                <span className="font-semibold">Recebemos seu interesse.</span> Entraremos em
+                contato por WhatsApp ou e-mail para liberar o seu acesso.
               </p>
             ) : (
               <p>
@@ -111,6 +113,30 @@ function Cadastro() {
                 className="mt-1 h-12 rounded-xl"
               />
             </div>
+            {SIGNUPS_PAUSED && (
+              <div>
+                <label htmlFor="cadastro-whatsapp" className="text-sm font-medium">
+                  Seu WhatsApp
+                </label>
+                <Input
+                  id="cadastro-whatsapp"
+                  type="tel"
+                  autoComplete="tel-national"
+                  inputMode="tel"
+                  placeholder="(48) 99999-9999"
+                  value={whatsapp}
+                  onChange={(e) => setWhatsapp(e.target.value)}
+                  required
+                  minLength={10}
+                  maxLength={20}
+                  disabled={status === "loading"}
+                  className="mt-1 h-12 rounded-xl"
+                />
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Com DDD. Usamos para falar com você sobre o seu acesso.
+                </p>
+              </div>
+            )}
             {siteKey ? (
               <Turnstile
                 siteKey={siteKey}
@@ -132,7 +158,7 @@ function Cadastro() {
               {status === "loading" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : SIGNUPS_PAUSED ? (
-                "Entrar na lista de espera"
+                "Tenho interesse"
               ) : (
                 "Receber link de cadastro"
               )}

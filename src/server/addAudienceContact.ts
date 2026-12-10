@@ -8,13 +8,24 @@ const capitalize = (word: string) =>
 
 const normalizeName = (name: string) => name.trim().split(/\s+/).map(capitalize).join(" ");
 
-// Evento da Resend que dispara o e-mail da lista de espera (sem promessa de teste gratuito).
-// PLACEHOLDER: troque pelo nome do evento do novo e-mail quando ele existir na Resend.
-const WAITLIST_EVENT = "4196a309-c72d-446b-8a7a-2fa503380792";
+// Template da Resend enviado a quem demonstra interesse ("Beta - Boas-vindas (interessados)").
+// Remetente, assunto e reply-to vêm do próprio template; a única variável é first_name.
+const WELCOME_TEMPLATE_ID = "ac1207ac-1759-4894-bf7d-b123c7b3782a";
+
+// Celular brasileiro com DDD (10 ou 11 dígitos), com ou sem +55. Guardamos só dígitos, com o 55.
+const whatsappSchema = z
+  .string()
+  .trim()
+  .max(30)
+  .transform((v) => v.replace(/\D/g, ""))
+  .transform((d) => (d.length >= 12 && d.startsWith("55") ? d.slice(2) : d))
+  .refine((d) => /^[1-9]{2}9?\d{8}$/.test(d), "Informe um WhatsApp com DDD, como (48) 99999-9999.")
+  .transform((d) => `55${d}`);
 
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(254),
+  whatsapp: whatsappSchema,
   captchaToken: z.string().min(1),
 });
 
@@ -48,6 +59,8 @@ export const addAudienceContact = createServerFn({ method: "POST" })
       firstName,
       lastName,
       unsubscribed: false,
+      // Exige a propriedade de contato "whatsapp" (tipo string) criada na Resend.
+      properties: { whatsapp: data.whatsapp },
     });
 
     if (error) throw new Error(error.message);
@@ -55,11 +68,11 @@ export const addAudienceContact = createServerFn({ method: "POST" })
     // Falha no e-mail de boas-vindas não deve derrubar o cadastro.
     if (isNewContact) {
       try {
-        const { error: eventError } = await resend.events.send({
-          event: WAITLIST_EVENT,
-          email: data.email,
+        const { error: sendError } = await resend.emails.send({
+          to: data.email,
+          template: { id: WELCOME_TEMPLATE_ID, variables: { first_name: firstName } },
         });
-        if (eventError) throw new Error(eventError.message);
+        if (sendError) throw new Error(sendError.message);
       } catch (err) {
         console.error("Falha ao disparar boas-vindas via Resend", { email: data.email, err });
       }
