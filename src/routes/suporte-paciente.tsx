@@ -36,8 +36,8 @@ function SuportePaciente() {
       <h2>Como entrar com CPF e senha</h2>
       <ol className="list-decimal pl-6 space-y-1">
         <li>Abra o convite enviado pela clínica e crie a sua senha (só na primeira vez).</li>
-        <li>Abra o portal ou o aplicativo da soupelvi.</li>
-        <li>Informe o seu CPF, o mesmo que a clínica cadastrou para você, e a sua senha.</li>
+        <li>Abra o aplicativo da soupelvi.</li>
+        <li>Informe o seu CPF, o mesmo cadastrado na clínica que te convidou, e a sua senha.</li>
       </ol>
 
       <h2>Esqueci a minha senha</h2>
