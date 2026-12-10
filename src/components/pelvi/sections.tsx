@@ -515,21 +515,21 @@ export function Closing() {
   );
 }
 
-/* Rodapé simples das páginas internas (termos, privacidade). */
+/* Rodapé das páginas internas (termos, privacidade, suporte): mesmo bloco inferior da landing. */
 export function Footer() {
   return (
-    <footer className="on-dark text-white/80" style={{ background: "hsl(296 28% 18%)" }}>
-      <div className="mx-auto max-w-6xl px-6 py-12">
-        <div className="grid gap-4 text-center md:grid-cols-3 md:items-center">
-          <div className="md:text-left">
-            <Logo variant="horizontal-branco" className="inline-block h-7" />
-          </div>
-          <div className="flex flex-col gap-1 text-sm">
-            <p>Feito pra quem vive a fisioterapia pélvica.</p>
+    <footer className="on-dark text-white/80" style={heroGround}>
+      <div className="wrap py-12">
+        <div className="flex flex-col gap-8 text-sm md:flex-row md:items-start md:justify-between">
+          <div>
+            <div className="flex h-11 items-center">
+              <Logo variant="horizontal-branco" className="h-7" />
+            </div>
+            <p className="mt-2">Feito pra quem vive a fisioterapia pélvica.</p>
             <address className="not-italic">Edifício Primavera Office | Florianópolis - SC</address>
           </div>
-          <div className="flex flex-col gap-1 text-sm md:items-end">
-            <nav aria-label="Documentos legais" className="flex justify-center gap-4">
+          <div className="md:text-right">
+            <nav aria-label="Documentos legais" className="flex flex-wrap gap-x-6 md:justify-end">
               <Link to="/termos" className={legalLink}>
                 Termos de uso
               </Link>
@@ -540,7 +540,7 @@ export function Footer() {
                 Suporte ao paciente
               </Link>
             </nav>
-            <p>© 2026 soupelvi · Feito no Brasil</p>
+            <p className="mt-2">© 2026 soupelvi · Feito no Brasil</p>
             <p className="text-xs text-white/60">
               Plataforma desenvolvida e operada por{" "}
               <Link to="/termos" className="underline underline-offset-4 hover:text-white">
