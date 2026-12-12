@@ -52,16 +52,30 @@ export const addAudienceContact = createServerFn({ method: "POST" })
     // Cada evento gera um e-mail novo: só dispara para contatos que ainda não existem.
     const existing = await resend.contacts.get({ audienceId, email: data.email });
     const isNewContact = !!existing.error && existing.error.name === "not_found";
+    const alreadyExists = !existing.error;
 
-    const { error } = await resend.contacts.create({
-      audienceId,
-      email: data.email,
-      firstName,
-      lastName,
-      unsubscribed: false,
-      // Exige a propriedade de contato "whatsapp" (tipo string) criada na Resend.
-      properties: { whatsapp: data.whatsapp },
-    });
+    // Exige a propriedade de contato "whatsapp" (tipo string) criada na Resend.
+    const properties = { whatsapp: data.whatsapp };
+
+    // O create não atualiza um contato que já existe (ex.: entrou antes da propriedade
+    // "whatsapp"), então nesse caso atualizamos explicitamente.
+    const { error } = alreadyExists
+      ? await resend.contacts.update({
+          audienceId,
+          email: data.email,
+          firstName,
+          lastName: lastName ?? null,
+          unsubscribed: false,
+          properties,
+        })
+      : await resend.contacts.create({
+          audienceId,
+          email: data.email,
+          firstName,
+          lastName,
+          unsubscribed: false,
+          properties,
+        });
 
     if (error) throw new Error(error.message);
 
