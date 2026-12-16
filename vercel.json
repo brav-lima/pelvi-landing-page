@@ -6,6 +6,13 @@
       "includeFiles": "dist/server/**"
     }
   },
+  "redirects": [
+    {
+      "source": "/ig",
+      "destination": "/?utm_source=instagram&utm_medium=bio",
+      "statusCode": 302
+    }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/api/index" }
   ],
